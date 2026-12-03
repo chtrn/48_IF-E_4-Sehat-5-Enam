@@ -1,0 +1,45 @@
+project:
+  name: "Prediksi Dini Nilai Akhir Matematika"
+  random_seed: 42
+
+data:
+  path: "data/raw/student-mat.csv"
+  separator: ";"
+  expected_rows: 357
+  expected_columns: 33
+  sha256: "ff199132053bb7262b945983f1041996534b867166bb41b21bce2c003d73461c"
+
+target:
+  column: "G3"
+  actual_risk_threshold: 10
+  predicted_warning_threshold: 11
+
+features:
+  always_exclude:
+    - "G1"
+    - "G2"
+  early_prediction_exclude:
+    - "absences"
+
+validation:
+  n_splits: 5
+  n_repeats: 3
+  stratify_by:
+    - "risk"
+    - "g3_zero"
+
+models:
+  ridge:
+    alpha: 1.0
+
+  random_forest:
+    n_estimators: 300
+    min_samples_leaf: 1
+    max_features: 1.0
+    n_jobs: 1
+
+outputs:
+  directory: "outputs"
+  model_file: "model.joblib"
+  metrics_file: "metrics.json"
+  feature_importance_file: "feature_importance.csv"
