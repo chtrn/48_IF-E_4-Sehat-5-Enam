@@ -18,8 +18,8 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from common import load_config, load_and_validate_data, resolve
 
 SCENARIOS = {
-    "early_all": (False, True),
-    "midperiod_all": (True, True),
+    "early_all": (False, False),
+    "midperiod_all": (True, False),
     "early_without_g3_zero": (False, True),
 }
 
