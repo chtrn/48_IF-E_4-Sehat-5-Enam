@@ -5,9 +5,9 @@ project:
 data:
   path: "data/raw/student-mat.csv"
   separator: ";"
-  expected_rows: 357
+  expected_rows: 395
   expected_columns: 33
-  sha256: "ff199132053bb7262b945983f1041996534b867166bb41b21bce2c003d73461c"
+  sha256: "e47f9ee225e1ee6e69b7564e6dac7123e80b8486677fe111f351964cef5dec80"
 
 target:
   column: "G3"

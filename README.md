@@ -33,7 +33,7 @@ data/raw/student-mat.csv
 
 Karakteristik dataset:
 
-- **357 baris** data siswa.
+- **395 baris** data siswa.
 - **33 variabel**.
 - Target `G3`, yaitu nilai akhir Matematika pada skala 0–20.
 - Variabel mencakup faktor demografis, keluarga, sekolah, aktivitas, perilaku, kehadiran, dan riwayat akademik.
@@ -49,17 +49,17 @@ Lisensi dataset: **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 
 Berdasarkan notebook yang tersedia:
 
-- Ukuran dataset: **357 × 33**.
+- Ukuran dataset: **395 × 33**.
 - Tidak ditemukan missing value pada pemeriksaan awal.
 - Tidak ditemukan baris duplikat penuh.
 - Target `G3` berada pada rentang valid 0–20.
-- Sebanyak **92 siswa (25,8%)** memiliki `G3 < 10`.
-- Dari 395 observasi asli, 38 siswa dengan `G3 = 0` dikeluarkan sebelum EDA, pembagian data, pelatihan, dan clustering.
-- Pada pemeriksaan IQR, terdapat **25 kandidat outlier** pada variabel `absences`.
+- Sebanyak **130 siswa (32,9%)** memiliki `G3 < 10`.
+- Terdapat **38 siswa (9,6%)** dengan `G3 = 0`.
+- Pada pemeriksaan IQR, terdapat **15 kandidat outlier** pada variabel `absences`.
 - Nilai ekstrem `absences` tidak langsung dihapus karena masih dapat merupakan observasi yang valid.
 - `G1` dan `G2` dikeluarkan dari pemodelan pada Notebook 02 agar model tidak bergantung pada nilai periode sebelumnya.
 - Random Forest menjadi model terbaik pada eksperimen Notebook 02 berdasarkan RMSE validasi silang.
-- Notebook 02 memilih **Random Forest** berdasarkan RMSE validasi silang terendah (3,006) pada 285 siswa latih. Pada 72 siswa uji, MAE 2,204, RMSE 2,705, dan R² 0,241. Evaluasi ini menggunakan informasi absensi.
+- Hasil evaluasi akhir Notebook 02 menunjukkan **MAE 3,041**, **RMSE 3,804**, dan **R² 0,294**.
 - Notebook 03 menghasilkan **2 klaster** sebagai jumlah klaster terbaik berdasarkan silhouette score pada eksplorasi K-Means.
 
 ## Struktur Repositori
@@ -156,10 +156,8 @@ Mencakup:
 Hasil cleaning:
 
 ```text
-Data UCI semula : 395 × 33
-Dikeluarkan karena G3 = 0 : 38
-Masukan notebook setelah penyaringan : 357 × 33
-Sesudah cleaning : 357 × 33
+Sebelum cleaning : 395 × 33
+Sesudah cleaning : 395 × 33
 Target tidak valid yang dihapus : 0
 Missing value sesudah cleaning : 0
 Duplikat sesudah cleaning : 0
@@ -197,8 +195,8 @@ Pada Notebook 02, `absences` **masih digunakan** sebagai salah satu fitur numeri
 
 Data dibagi menjadi:
 
-- **285 data latih**
-- **72 data uji**
+- **316 data latih**
+- **79 data uji**
 
 dengan proporsi 80:20 dan `random_state = 42`.
 
@@ -246,15 +244,21 @@ Model dipilih berdasarkan nilai rata-rata RMSE validasi silang.
 
 ### Hasil Notebook 02
 
-Notebook 02 memilih **Random Forest** berdasarkan RMSE validasi silang terendah (3,006) pada 285 siswa latih. Pada 72 siswa uji, MAE 2,204, RMSE 2,705, dan R² 0,241. Evaluasi ini menggunakan informasi absensi.
+Model yang terpilih:
 
-| Model | MAE | RMSE | R² |
-|---|---:|---:|---:|
-| Random Forest | 2,204 | 2,705 | 0,241 |
-| Linear Regression | 2,321 | 2,773 | 0,202 |
-| Baseline (Mean) | 2,572 | 3,106 | -0,001 |
+```text
+Random Forest
+```
 
-Pada skenario awal tahun tanpa absensi, validasi silang berulang Random Forest memperoleh recall **57,6%** dan precision **39,6%**. Target recall 70% belum tercapai. Semua hasil hanya berlaku pada siswa dengan G3 positif. Penghapusan berdasarkan nilai akhir membatasi penilaian kemampuan mendeteksi semua siswa berisiko.
+Hasil evaluasi akhir pada data uji:
+
+| Metrik | Nilai |
+|---|---:|
+| MAE | 3,041 |
+| RMSE | 3,804 |
+| R² | 0,294 |
+
+Interpretasinya, rata-rata kesalahan absolut prediksi berada di sekitar **3,04 poin** pada skala nilai G3.
 
 ### Feature Importance
 
@@ -314,14 +318,23 @@ Metode evaluasi:
 Hasil silhouette:
 
 | K | Silhouette |
-|---|---:|
-| 2 | 0,211 |
-| 3 | 0,147 |
-| 4 | 0,124 |
-| 5 | 0,131 |
-| 6 | 0,133 |
+|---:|---:|
+| 2 | 0,210 |
+| 3 | 0,141 |
+| 4 | 0,129 |
+| 5 | 0,128 |
+| 6 | 0,120 |
 
-K terpilih: 2. Anggota per klaster: 0 = 111 siswa, 1 = 246 siswa.
+Berdasarkan silhouette tertinggi, dipilih:
+
+```text
+K = 2
+```
+
+Jumlah siswa:
+
+- Klaster 0: **275 siswa**
+- Klaster 1: **120 siswa**
 
 Clustering bersifat eksploratif dan tidak digunakan untuk memberikan label resmi atau diagnosis terhadap siswa.
 
@@ -467,7 +480,7 @@ Contoh:
 data:
   path: "data/raw/student-mat.csv"
   separator: ";"
-  expected_rows: 357
+  expected_rows: 395
   expected_columns: 33
 
 target:
@@ -485,7 +498,7 @@ Prediksi awal:
 - `G1` dikeluarkan;
 - `G2` dikeluarkan;
 - `absences` dikeluarkan;
-- hanya G3 positif digunakan.
+- `G3 = 0` dipertahankan.
 
 ### `midperiod_all`
 
@@ -494,11 +507,11 @@ Prediksi pertengahan periode:
 - `G1` dikeluarkan;
 - `G2` dikeluarkan;
 - `absences` digunakan;
-- hanya G3 positif digunakan.
+- `G3 = 0` dipertahankan.
 
 ### `early_without_g3_zero`
 
-Pengulangan skenario awal tahun (setelah penyaringan, hasilnya sama dengan early_all):
+Analisis sensitivitas:
 
 - `G1` dikeluarkan;
 - `G2` dikeluarkan;
@@ -509,7 +522,12 @@ Pengulangan skenario awal tahun (setelah penyaringan, hasilnya sama dengan early
 
 Disarankan menggunakan Python **3.10–3.12**.
 
-Ekstrak ZIP dan buka terminal di folder yang berisi `config.yaml`.
+### Clone Repository
+
+```bash
+git clone https://github.com/chtrn/48_IF-E_4-Sehat-5-Enam.git
+cd 48_IF-E_4-Sehat-5-Enam
+```
 
 ### Membuat Virtual Environment
 
@@ -572,7 +590,7 @@ Skenario pertengahan periode:
 python src/train.py --config config.yaml --scenario midperiod_all
 ```
 
-Pengulangan skenario awal tahun (setelah penyaringan, hasilnya sama dengan early_all):
+Analisis sensitivitas:
 
 ```bash
 python src/train.py --config config.yaml --scenario early_without_g3_zero
@@ -686,7 +704,7 @@ Model harus dievaluasi kembali apabila konteks data atau sistem pendidikan berub
 
 ## Batasan Utama
 
-- Dataset hanya terdiri atas **357 siswa**.
+- Dataset hanya terdiri atas **395 siswa**.
 - Data berasal dari dua sekolah di Portugal.
 - Konteks dataset berbeda dengan sistem pendidikan Indonesia.
 - Model bersifat prediktif dan asosiatif, bukan kausal.
