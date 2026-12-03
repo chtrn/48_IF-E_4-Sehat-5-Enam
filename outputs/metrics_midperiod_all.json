@@ -1,34 +1,34 @@
 {
-  "n": 357,
+  "n": 395,
   "include_absences": true,
-  "drop_g3_zero": true,
+  "drop_g3_zero": false,
   "summary": [
     {
       "model": "Baseline mean",
-      "rmse_mean": 3.225623054762899,
-      "rmse_std": 0.19455936604041443,
-      "mae_mean": 2.638801670055685,
-      "r2_mean": -0.014522186800374648,
-      "recall_mean": 0.0,
-      "precision_mean": 0.0
+      "rmse_mean": 4.578107206144548,
+      "rmse_std": 0.20297123132907227,
+      "mae_mean": 3.43320514874753,
+      "r2_mean": -0.008098183681203372,
+      "recall_mean": 1.0,
+      "precision_mean": 0.3291139240506329
     },
     {
       "model": "Random Forest",
-      "rmse_mean": 2.928937537112752,
-      "rmse_std": 0.24237126450022056,
-      "mae_mean": 2.3684045383411583,
-      "r2_mean": 0.16160181396351103,
-      "recall_mean": 0.5475633528265108,
-      "precision_mean": 0.3940879161150078
+      "rmse_mean": 3.8478737042351345,
+      "rmse_std": 0.4144412121533262,
+      "mae_mean": 2.91010970464135,
+      "r2_mean": 0.28526458789241654,
+      "recall_mean": 0.7461538461538463,
+      "precision_mean": 0.4548129193851978
     },
     {
       "model": "Ridge Regression",
-      "rmse_mean": 2.981875686206619,
-      "rmse_std": 0.23549769611385166,
-      "mae_mean": 2.4229997833435304,
-      "r2_mean": 0.12544244654841014,
-      "recall_mean": 0.5916179337231969,
-      "precision_mean": 0.45805193292649565
+      "rmse_mean": 4.361867549093389,
+      "rmse_std": 0.35995116028609314,
+      "mae_mean": 3.345527996455642,
+      "r2_mean": 0.08404264510607667,
+      "recall_mean": 0.7128205128205127,
+      "precision_mean": 0.4148696649586475
     }
   ]
 }
