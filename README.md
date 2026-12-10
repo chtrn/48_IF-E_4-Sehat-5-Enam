@@ -7,18 +7,6 @@ Anggota Kelompok: <br>
 - Chatarina Giftadiyana (123240183)
 - Amalya Kumalasari (123240198)
 
-## Evaluasi peringatan awal tahun
-
-Notebook 02 bagian 6.3 dan 6.4 memakai fitur awal tahun (tanpa G1, G2, dan absensi). Bagian 4 sampai 6.2 memakai absensi dan pembagian latih-uji 80:20. Untuk menghasilkan ulang tabel peringatan per sekolah dan kelompok nilai, jalankan dari root proyek:
-
-```sh
-python src/evaluasi_dini.py
-```
-
-Hasil tersimpan di `outputs/evaluasi_dini.csv`. Setiap siswa memperoleh satu prediksi dari model yang belum melihatnya pada setiap ulangan validasi. Jumlah siswa diringkas sebagai rata-rata tiga ulangan. Model berpasangan memakai siswa uji identik pada setiap lipatan.
-
-Pada ambang 11, model dengan seluruh siswa latih mencapai target recall 70% (74,4%). Guru perlu memeriksa sekitar 226 peringatan per 395 siswa, termasuk sekitar 130 peringatan keliru. Ketika hanya data latih yang mengeluarkan G3 = 0, recall pada kelompok uji identik menjadi 57,7%. Angka 57,6% pada bagian 6.3 berasal dari kelompok uji yang juga mengeluarkan G3 = 0. Pada pengujian berpasangan, recall sekolah MS berdasarkan 17 siswa berisiko sehingga beberapa siswa saja dapat mengubah persentasenya. Precision pada subkelompok G3 = 0 dan G3 1-9 selalu 100% bila ada peringatan karena seluruh anggotanya memang berisiko.
-
 ## Ringkasan
 
 Proyek ini membahas **prediksi dini nilai akhir Matematika siswa (`G3`)** menggunakan faktor demografis, sosial, keluarga, dan sekolah dari dataset **Student Performance — Mathematics** milik UCI Machine Learning Repository.
