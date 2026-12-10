@@ -23,7 +23,7 @@ def main():
     pred = artifact["pipeline"].predict(df[cols])
     out = df.copy()
     out["predicted_G3"] = pred.round(2)
-    out["warning_flag"] = out["predicted_G3"] < args.warning_threshold
+    out["warning_flag"] = pred < args.warning_threshold
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(args.output, index=False)
     print(f"Prediksi tersimpan: {args.output}")
