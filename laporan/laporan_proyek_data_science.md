@@ -1,29 +1,11 @@
 **PREDIKSI DINI NILAI AKHIR MATEMATIKA SISWA SEKOLAH MENENGAH MELALUI PEMODELAN REGRESI BERBASIS FAKTOR DEMOGRAFIS, SOSIAL, DAN SEKOLAH**
 
-![Gambar](gambar/image11.png)
-
 **Disusun oleh:**
 
 1. Tazkya Syakieb Dwiningtyas (123240029)
 2. Aisyah Yasmine Kirana (123240064)
 3. Chatarina Giftadiyana (123240183)
 4. Amalya Kumalasari (123240198)
-
-**Dosen Pengampu:**
-
-Dhimas Arief Dharmawan
-
-**PROGRAM STUDI INFORMATIKA**
-
-**JURUSAN INFORMATIKA**
-
-**FAKULTAS TEKNIK INDUSTRI**
-
-**UNIVERSITAS PEMBANGUNAN NASIONAL “VETERAN”**
-
-**YOGYAKARTA**
-
-**2026**
 
 ## Daftar Isi
 
